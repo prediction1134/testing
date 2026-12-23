@@ -1,1 +1,211 @@
-uyfiliit
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siva & Dev Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:linear-gradient(135deg,#ead8f4,#c7a8d5);
+color:#50344f;
+font-family:Poppins,sans-serif;
+text-align:center;
+}
+.invitation{
+max-width:520px;
+margin:auto;
+padding:15px;
+}
+.panel{
+min-height:90vh;
+margin-bottom:20px;
+padding:45px 20px;
+border:2px solid #c7a16c;
+background:#fffafd;
+box-shadow:0 10px 30px #583b6330;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+.hero h1{
+font:65px 'Great Vibes',cursive;
+color:#82477c;
+}
+.hero i{color:#b58a4a}
+.ganesha{
+width:100px;
+height:100px;
+border:2px solid #c7a16c;
+border-radius:50%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+font-size:35px;
+color:#a36b36;
+margin:20px;
+}
+.ganesha small{font-size:10px}
+.couple-art{
+width:100%;
+padding:70px 0;
+font-size:75px;
+background:linear-gradient(#f3e7f7,#bd9bc4);
+margin:20px 0;
+}
+h2{
+font:40px 'Great Vibes',cursive;
+color:#8c4e82;
+}
+.names{font-size:35px}
+.event{
+border-top:1px solid #c9a978;
+border-bottom:1px solid #c9a978;
+padding:20px;
+margin:25px 0;
+}
+.event h2{font:22px 'Playfair Display',serif}
+.button{
+background:#b58a4a;
+color:white;
+padding:12px 25px;
+border-radius:30px;
+text-decoration:none;
+}
+#calendar{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:10px;
+max-width:320px;
+margin:20px auto;
+}
+#calendar span{padding:8px 3px}
+#calendar .wedding-day{
+background:#9a5b8e;
+color:white;
+border-radius:50%;
+}
+.countdown{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:center;
+}
+.countdown div{
+padding:12px;
+border:1px solid #c8a16c;
+background:#fff;
+border-radius:8px;
+font-size:11px;
+}
+.countdown strong{
+display:block;
+font-size:25px;
+color:#82477c;
+}
+footer{padding:20px}
+@media(max-width:400px){
+.hero h1{font-size:52px}
+.countdown{gap:5px}
+}
+</style>
+</head>
+
+<body>
+<main class="invitation">
+
+<section class="panel hero">
+<h3>❀ शुभ विवाह ❀</h3>
+<div class="ganesha">ॐ<br><small>श्री गणेशाय नमः</small></div>
+<p>WITH THE BLESSINGS OF THE ALMIGHTY</p>
+<h1>Siva <i>&</i> Dev</h1>
+<p>21 February 2027 ✦ Jaipur</p>
+<div class="couple-art">👰🏻‍♀️ & 🤵🏻</div>
+<a href="#invitation">Scroll to open ↓</a>
+</section>
+
+<section class="panel" id="invitation">
+<p>TOGETHER WITH OUR FAMILIES</p>
+<h2>Our Invitation</h2>
+<p>With the blessings of our elders, we invite you to celebrate the wedding of</p>
+<h2 class="names">Siva Kapoor & Dev Singh</h2>
+<p>Daughter of Nisha & Raj Kapoor</p>
+<p>Son of Aditi & Varun Singh</p>
+
+<div class="event">
+<h3>THE WEDDING CEREMONY</h3>
+<h2>Sunday, 21 February 2027</h2>
+<p>At 7:00 PM onwards</p>
+<p>Celestial House Hotel, Jaipur</p>
+</div>
+
+<a class="button" href="https://maps.google.com/?q=Jaipur">View Location ↗</a>
+</section>
+
+<section class="panel">
+<h2>Save The Date</h2>
+<h3>February 2027</h3>
+<div id="calendar"></div>
+<h3>COUNTING DOWN TO FOREVER</h3>
+<div class="countdown">
+<div><strong id="days">00</strong>Days</div>
+<div><strong id="hours">00</strong>Hours</div>
+<div><strong id="minutes">00</strong>Minutes</div>
+<div><strong id="seconds">00</strong>Seconds</div>
+</div>
+<p>We can't wait to celebrate with you ♡</p>
+</section>
+
+<footer>MADE WITH LOVE ♥ SIVA & DEV</footer>
+</main>
+
+<script>
+const weddingDate = new Date("2027-02-21T19:00:00+05:30");
+const calendar = document.getElementById("calendar");
+
+["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{
+let span=document.createElement("span");
+span.textContent=day;
+calendar.appendChild(span);
+});
+
+const firstDay = new Date(2027,1,1).getDay();
+const totalDays = new Date(2027,2,0).getDate();
+
+for(let i=0;i<firstDay;i++){
+calendar.appendChild(document.createElement("span"));
+}
+
+for(let day=1;day<=totalDays;day++){
+let span=document.createElement("span");
+span.textContent=day;
+if(day===21){
+span.className="wedding-day";
+}
+calendar.appendChild(span);
+}
+
+function countdown(){
+const diff=weddingDate-Date.now();
+
+const days=Math.max(0,Math.floor(diff/86400000));
+const hours=Math.max(0,Math.floor(diff/3600000)%24);
+const minutes=Math.max(0,Math.floor(diff/60000)%60);
+const seconds=Math.max(0,Math.floor(diff/1000)%60);
+
+document.getElementById("days").textContent=days;
+document.getElementById("hours").textContent=hours;
+document.getElementById("minutes").textContent=minutes;
+document.getElementById("seconds").textContent=seconds;
+}
+
+countdown();
+setInterval(countdown,1000);
+</script>
+</body>
+</html>
